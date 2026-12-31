@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Game Archive — Personal HTML Game Hub</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            voidBlack: '#09090b',
+            pitchBlack: '#111114',
+            charcoalCard: '#17171c',
+            crimson: '#dc2626',
+            crimsonBright: '#ef4444',
+            crimsonDeep: '#7f1d1d',
+            cream: '#faf3e0',
+            creamSoft: '#f3ead2',
+            pureWhite: '#ffffff',
+          },
+          boxShadow: {
+            glowRed: '0 0 24px -6px rgba(220, 38, 38, 0.45)',
+            glowCream: '0 0 22px -6px rgba(250, 243, 224, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #ffffff;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(250, 243, 224, 0.08), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(185, 28, 28, 0.12), transparent 45%),
+        linear-gradient(to right, rgba(250, 243, 224, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(250, 243, 224, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      min-height: 100vh;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 0.28s ease-out both;
+    }
+
+    audio {
+      height: 32px;
+      filter: invert(0.92) hue-rotate(180deg);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f1d20;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #dc2626;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-red-600/35 selection:text-cream">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-red-900/50 bg-voidBlack/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 via-red-500 to-cream p-[1px] shadow-glowRed">
+          <div class="flex h-full w-full items-center justify-center rounded-2xl bg-pitchBlack text-cream">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+              My Game <span class="bg-gradient-to-r from-red-500 via-red-400 to-cream bg-clip-text text-transparent">Archive</span>
+            </h1>
+            <span class="hidden rounded-full border border-cream/35 bg-cream/10 px-2.5 py-0.5 text-[11px] font-semibold text-cream sm:inline-block">
+              PERSONAL HUB
+            </span>
+          </div>
+          <p class="text-xs text-creamSoft/75">Auto-loads <code class="text-cream">archive.json</code> for visitors, and saves edits in your browser</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <button
+          id="btnNewSection"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-cream/35 bg-pitchBlack px-3.5 py-2.5 text-xs font-semibold text-cream transition hover:border-red-500 hover:bg-charcoalCard sm:text-sm"
+        >
+          <span>+ New Section</span>
+        </button>
+
+        <a
+          href="#addGameSection"
+          class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-red-500 px-4 py-2.5 text-sm font-semibold text-white shadow-glowRed transition hover:from-red-500 hover:to-red-400 active:scale-[0.98]"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Add Game</span>
+        </a>
+
+        <button
+          id="btnExportJson"
+          type="button"
+          title="Export archive.json file to upload alongside index.html"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-cream/30 bg-cream px-3 py-2.5 text-xs font-semibold text-voidBlack shadow-sm transition hover:bg-creamSoft sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Export JSON</span>
+        </button>
+
+        <label
+          for="inputImportJson"
+          title="Import archive from JSON file"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/25 bg-pitchBlack px-3 py-2.5 text-xs font-medium text-white transition hover:border-red-500/60 hover:bg-charcoalCard sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Import JSON</span>
+        </label>
+        <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- Stats Cards -->
+    <section class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div class="rounded-2xl border border-white/15 bg-pitchBlack/95 p-4 shadow-lg backdrop-blur">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-creamSoft/75">Total Games</span>
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-red-600/20 text-red-400">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+            </svg>
+          </span>
+        </div>
+        <div id="statTotalGames" class="mt-2 font-display text-3xl font-bold text-white">0</div>
+        <p class="mt-1 text-xs text-white/60">Loaded from <code class="text-cream">archive.json</code> or local edits</p>
+      </div>
+
+      <div class="rounded-2xl border border-cream/30 bg-cream p-4 text-voidBlack shadow-glowCream">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-voidBlack/75">Total Sections</span>
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-red-600 text-white">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+          </span>
+        </div>
+        <div id="statTotalSections" class="mt-2 font-display text-3xl font-bold text-red-700">0</div>
+        <p class="mt-1 text-xs text-voidBlack/75">Click Edit Section to rename or add a song</p>
+      </div>
+
+      <div class="rounded-2xl border border-red-600/35 bg-pitchBlack/95 p-4 shadow-lg backdrop-blur">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-creamSoft/75">Ready to Play</span>
+          <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-red-600/20 text-cream">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+        </div>
+        <div id="statReadyGames" class="mt-2 font-display text-3xl font-bold text-cream">0</div>
+        <p class="mt-1 text-xs text-white/60">Available right now above</p>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section aria-label="Search and Filter Games" class="mb-8 rounded-2xl border border-white/15 bg-pitchBlack/90 p-4 backdrop-blur">
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+        <div class="relative md:col-span-5">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-cream/65" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="filterSearch"
+            type="search"
+            placeholder="Search game title or notes..."
+            class="w-full rounded-xl border border-white/15 bg-voidBlack py-2.5 pl-10 pr-4 text-sm text-white placeholder-white/40 outline-none transition focus:border-red-500"
+          />
+        </div>
+
+        <div class="md:col-span-3">
+          <select
+            id="filterSection"
+            aria-label="Filter by section"
+            class="w-full rounded-xl border border-white/15 bg-voidBlack px-3 py-2.5 text-sm text-white outline-none transition focus:border-red-500"
+          ></select>
+        </div>
+
+        <div class="md:col-span-2">
+          <select
+            id="filterStatus"
+            aria-label="Filter by status"
+            class="w-full rounded-xl border border-white/15 bg-voidBlack px-3 py-2.5 text-sm text-white outline-none transition focus:border-red-500"
+          >
+            <option value="all">All Statuses</option>
+            <option value="Ready">Ready</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Experimental">Experimental</option>
+          </select>
+        </div>
+
+        <div class="flex gap-2 md:col-span-2">
+          <select
+            id="filterPlatform"
+            aria-label="Filter by type"
+            class="w-full rounded-xl border border-white/15 bg-voidBlack px-3 py-2.5 text-sm text-white outline-none transition focus:border-red-500"
+          >
+            <option value="all">All Types</option>
+            <option value="2D Canvas">2D Canvas</option>
+            <option value="Click / Button">Click / Button</option>
+            <option value="Keyboard">Keyboard</option>
+            <option value="Puzzle / Quiz">Puzzle / Quiz</option>
+            <option value="Experiment">Experiment</option>
+          </select>
+          <button
+            id="btnResetFilters"
+            type="button"
+            title="Reset filters"
+            class="shrink-0 rounded-xl border border-cream/30 bg-voidBlack px-3 py-2.5 text-xs font-semibold text-cream transition hover:border-red-500 hover:bg-red-600 hover:text-white"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="jumpLinksBar" class="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3 text-xs"></div>
+    </section>
+
+    <!-- All Sections & Available Games -->
+    <div id="sectionsContainer" class="space-y-10"></div>
+
+    <!-- Add Game Section at the Bottom -->
+    <section id="addGameSection" aria-labelledby="addGameHeading" class="mt-14 rounded-2xl border border-cream/25 bg-pitchBlack/95 p-5 shadow-xl backdrop-blur">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div>
+          <h2 id="addGameHeading" class="flex items-center gap-2 font-display text-lg font-bold text-white">
+            <span class="h-2.5 w-2.5 rounded-full bg-red-500 shadow-glowRed"></span>
+            Add New HTML Game
+          </h2>
+          <p class="text-xs text-creamSoft/75">Paste your full HTML game code, pick a section, and save. Export <code class="text-cream">archive.json</code> and upload it next to <code class="text-cream">index.html</code> to share with others.</p>
+        </div>
+        <button
+          id="btnToggleAddForm"
+          type="button"
+          class="text-xs font-semibold text-cream hover:text-red-400"
+        >
+          Toggle Form
+        </button>
+      </div>
+
+      <form id="addGameForm" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-6" novalidate>
+        <div class="lg:col-span-2">
+          <label for="gName" class="mb-1 block text-xs font-medium text-cream">Game Title <span class="text-red-400">*</span></label>
+          <input
+            id="gName"
+            name="name"
+            type="text"
+            required
+            placeholder="e.g. Crimson Dash"
+            class="w-full rounded-xl border border-white/15 bg-voidBlack px-3.5 py-2.5 text-sm text-white placeholder-white/40 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-500/25"
+          />
+        </div>
+
+        <div class="lg:col-span-2">
+          <label for="gSection" class="mb-1 block text-xs font-medium text-cream">Section</label>
+          <select
+            id="gSection"
+            name="section"
+            class="w-full rounded-xl border border-white/15 bg-voidBlack px-3 py-2.5 text-sm text-white outline-none transition focus:border-red-500"
+          ></select>
+        </div>
+
+        <div>
+          <label for="gPlatform" class="mb-1 block text-xs font-medium text-cream">Game Type</label>
+          <select
+            id="gPlatform"
+            name="platform"
+            class="w-full rounded-xl border border-white/15 bg-voidBlack px-3 py-2.5 text-sm text-white outline-none transition focus:border-red-500"
+          >
+            <option value="2D Canvas">2D Canvas</option>
+            <option value="Click / Button">Click / Button</option>
+            <option value="Keyboard">Keyboard</option>
+            <option value="Puzzle / Quiz">Puzzle / Quiz</option>
+            <option value="Experiment">Experiment</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="gStatus" class="mb-1 block text-xs font-medium text-cream">Status</label>
+          <select
+            id="gStatus"
+            name="status"
+            class="w-full rounded-xl border border-white/15 bg-voidBlack px-3 py-2.5 text-sm text-white outline-none transition focus:border-red-500"
+          >
+            <option value="Ready">Ready</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Experimental">Experimental</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-6">
+          <label for="gHtml" class="mb-1 block text-xs font-medium text-cream">HTML Game Code <span class="text-red-400">*</span></label>
+          <textarea
+            id="gHtml"
+            name="htmlCode"
+            rows="6"
+            required
+            placeholder="Paste your complete HTML game code here..."
+            class="w-full rounded-xl border border-white/15 bg-voidBlack px-3.5 py-2.5 font-mono text-xs text-white placeholder-white/40 outline-none transition focus:border-red-500"
+          ></textarea>
+        </div>
+
+        <div class="sm:col-span-2 lg:col-span-4">
+          <label for="gNotes" class="mb-1 block text-xs font-medium text-cream">Notes / Controls</label>
+          <input
+            id="gNotes"
+            name="notes"
+            type="text"
+            placeholder="Controls, mechanics, or quick notes..."
+            class="w-full rounded-xl border border-white/15 bg-voidBlack px-3.5 py-2 text-sm text-white placeholder-white/40 outline-none transition focus:border-red-500"
+          />
+        </div>
+
+        <div class="flex items-end gap-2 sm:col-span-2 lg:col-span-2">
+          <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-cream/35 bg-cream/10 px-3 py-2.5 text-xs font-semibold text-cream select-none">
+            <input id="gFeatured" name="featured" type="checkbox" class="h-4 w-4 rounded border-cream/40 bg-voidBlack text-red-600 focus:ring-red-500" />
+            <span>Featured</span>
+          </label>
+
+          <button
+            type="submit"
+            class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-cream px-4 py-2.5 text-sm font-bold text-voidBlack shadow-glowCream transition hover:bg-creamSoft active:scale-[0.98]"
+          >
+            <svg class="h-4 w-4 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Save Game</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t border-white/10 bg-voidBlack/90 py-6 text-center text-xs text-white/60">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <span>My Game Archive — Auto-loads <code class="text-cream">archive.json</code> when present alongside <code class="text-cream">index.html</code></span>
+      <span>Tip: Export <strong class="text-cream">archive.json</strong> after arranging games and upload it to your site folder.</span>
+    </div>
+  </footer>
+
+  <!-- Edit / Add Section Modal (Rename, Description, & Song) -->
+  <div
+    id="sectionModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sectionModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-lg rounded-2xl border border-cream/30 bg-pitchBlack p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+        <h2 id="sectionModalTitle" class="font-display text-xl font-bold text-white">Edit Section</h2>
+        <button id="btnCloseSectionModal" type="button" class="rounded-xl p-1.5 text-white/70 hover:bg-red-600/20 hover:text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="sectionForm" class="space-y-4" novalidate>
+        <input id="sId" type="hidden" />
+
+        <div>
+          <label for="sTitle" class="mb-1 block text-xs font-medium text-cream">Section Name <span class="text-red-400">*</span></label>
+          <input id="sTitle" type="text" required placeholder="e.g. Retro Arcade" class="w-full rounded-xl border border-white/15 bg-voidBlack px-3.5 py-2.5 text-sm text-white outline-none focus:border-red-500" />
+        </div>
+
+        <div>
+          <label for="sSubtitle" class="mb-1 block text-xs font-medium text-cream">Section Description</label>
+          <input id="sSubtitle" type="text" placeholder="Short description for this section..." class="w-full rounded-xl border border-white/15 bg-voidBlack px-3.5 py-2.5 text-sm text-white outline-none focus:border-red-500" />
+        </div>
+
+        <div class="rounded-xl border border-cream/20 bg-voidBlack/70 p-3.5 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-cream">Section Song / Audio</p>
+
+          <div>
+            <label for="sSongTitle" class="mb-1 block text-xs font-medium text-creamSoft">Song Title</label>
+            <input id="sSongTitle" type="text" placeholder="e.g. Theme Song" class="w-full rounded-xl border border-white/15 bg-pitchBlack px-3 py-2 text-sm text-white outline-none focus:border-red-500" />
+          </div>
+
+          <div>
+            <label for="sSongUrl" class="mb-1 block text-xs font-medium text-creamSoft">Direct Audio URL (MP3 / OGG / WAV)</label>
+            <input id="sSongUrl" type="url" placeholder="https://example.com/song.mp3" class="w-full rounded-xl border border-white/15 bg-pitchBlack px-3 py-2 text-sm text-white outline-none focus:border-red-500" />
+          </div>
+
+          <div>
+            <label for="sSongFile" class="mb-1 block text-xs font-medium text-creamSoft">Or Upload Audio File (for small clips)</label>
+            <input id="sSongFile" type="file" accept="audio/*" class="w-full text-xs text-white/75 file:mr-3 file:rounded-lg file:border-0 file:bg-red-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-red-500" />
+          </div>
+
+          <button id="btnRemoveSong" type="button" class="text-xs font-semibold text-red-400 hover:underline">
+            Remove Song from Section
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button id="btnDeleteSection" type="button" class="rounded-xl border border-red-900/70 px-3.5 py-2 text-xs font-semibold text-red-400 hover:bg-red-600 hover:text-white">
+            Delete Section
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="btnCancelSection" type="button" class="rounded-xl border border-white/20 bg-voidBlack px-4 py-2 text-sm font-medium text-white hover:bg-charcoalCard">
+              Cancel
+            </button>
+            <button type="submit" class="rounded-xl bg-red-600 px-5 py-2 text-sm font-semibold text-white shadow-glowRed hover:bg-red-500">
+              Save Section
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Game Modal -->
+  <div
+    id="editModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-xl rounded-2xl border border-cream/30 bg-pitchBlack p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+        <h2 id="editModalTitle" class="font-display text-xl font-bold text-white">Edit Game</h2>
+        <button id="btnCloseEditModal" type="button" class="rounded-xl p-1.5 text-white/70 hover:bg-red-600/20 hover:text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="editGameForm" class="space-y-4" novalidate>
+        <input id="eId" type="hidden" />
+
+        <div>
+          <label for="eName" class="mb-1 block text-xs font-medium text-cream">Game Title <span class="text-red-400">*</span></label>
+          <input id="eName" type="text" required class="w-full rounded-xl border border-white/15 bg-voidBlack px-3.5 py-2.5 text-sm text-white outline-none focus:border-red-500" />
+        </div>
+
+        <div>
+          <label for="eHtml" class="mb-1 block text-xs font-medium text-cream">HTML Game Code <span class="text-red-400">*</span></label>
+          <textarea id="eHtml" rows="6" required class="w-full rounded-xl border border-white/15 bg-voidBlack px-3.5 py-2.5 font-mono text-xs text-white outline-none focus:border-red-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div>
+            <label for="eSection" class="mb-1 block text-xs font-medium text-cream">Section</label>
+            <select id="eSection" class="w-full rounded-xl border border-white/15 bg-voidBlack px-3 py-2.5 text-sm text-white outline-none focus:border-red-500"></select>
+          </div>
+
+          <div>
+            <label for="ePlatform" class="mb-1 block text-xs font-medium text-cream">Game Type</label>
+            <select id="ePlatform" class="w-full rounded-xl border border-white/15 bg-voidBlack px-3 py-2.5 text-sm text-white outline-none focus:border-red-500">
+              <option value="2D Canvas">2D Canvas</option>
+              <option value="Click / Button">Click / Button</option>
+              <option value="Keyboard">Keyboard</option>
+              <option value="Puzzle / Quiz">Puzzle / Quiz</option>
+              <option value="Experiment">Experiment</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="eStatus" class="mb-1 block text-xs font-medium text-cream">Status</label>
+            <select id="eStatus" class="w-full rounded-xl border border-white/15 bg-voidBlack px-3 py-2.5 text-sm text-white outline-none focus:border-red-500">
+              <option value="Ready">Ready</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Experimental">Experimental</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="eNotes" class="mb-1 block text-xs font-medium text-cream">Notes / Controls</label>
+          <input id="eNotes" type="text" class="w-full rounded-xl border border-white/15 bg-voidBlack px-3.5 py-2.5 text-sm text-white outline-none focus:border-red-500" />
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-cream select-none">
+            <input id="eFeatured" type="checkbox" class="h-4 w-4 rounded border-cream/40 bg-voidBlack text-red-600 focus:ring-red-500" />
+            <span>Mark as Featured</span>
+          </label>
+
+          <div class="flex items-center gap-2">
+            <button id="btnCancelEdit" type="button" class="rounded-xl border border-white/20 bg-voidBlack px-4 py-2 text-sm font-medium text-white hover:bg-charcoalCard">Cancel</button>
+            <button type="submit" class="rounded-xl bg-red-600 px-5 py-2 text-sm font-semibold text-white shadow-glowRed hover:bg-red-500">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Game Player Modal with Fullscreen Support -->
+  <div
+    id="playModal"
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-5 backdrop-blur-sm"
+  >
+    <div id="playerContainer" class="flex h-[85vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-red-500/60 bg-pitchBlack shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-cream px-4 py-2.5 text-voidBlack">
+        <span id="playModalTitle" class="font-display text-sm font-bold sm:text-base">Playing Game</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnFullscreenGame" type="button" class="rounded-lg bg-voidBlack px-3 py-1.5 text-xs font-semibold text-white hover:bg-charcoalCard">Fullscreen</button>
+          <button id="btnReloadGame" type="button" class="rounded-lg border border-voidBlack/20 bg-white px-3 py-1.5 text-xs font-semibold text-voidBlack hover:bg-creamSoft">Restart</button>
+          <button id="btnClosePlayModal" type="button" class="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-500">Close</button>
+        </div>
+      </div>
+      <iframe
+        id="playIframe"
+        allowfullscreen
+        sandbox="allow-scripts allow-forms allow-modals allow-same-origin allow-pointer-lock allow-popups"
+        class="h-full w-full flex-1 border-0 bg-white"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-50 flex max-w-sm flex-col gap-2.5"></div>
+
+  <script>
+    const STORAGE_KEY = 'my_game_archive_shared_v1';
+    const SHARED_JSON_URL = './archive.json';
+
+    const DEFAULT_SECTIONS = [
+      {
+        id: 'featured',
+        title: 'Featured & Latest',
+        subtitle: 'Highlighted HTML games and recent additions.',
+        songTitle: '',
+        songUrl: '',
+        isFeaturedBucket: true,
+      },
+      {
+        id: 'action',
+        title: 'Action & Reflex',
+        subtitle: 'Fast-paced games, dodgers, shooters, and reflex challenges.',
+        songTitle: '',
+        songUrl: '',
+      },
+      {
+        id: 'puzzle',
+        title: 'Puzzle & Strategy',
+        subtitle: 'Logic puzzles, quizzes, number games, and strategy.',
+        songTitle: '',
+        songUrl: '',
+      },
+      {
+        id: 'prototype',
+        title: 'Prototypes & Experiments',
+        subtitle: 'Early builds, canvas tests, and experimental mechanics.',
+        songTitle: '',
+        songUrl: '',
+      },
+      {
+        id: 'casual',
+        title: 'Mini Games & Casual',
+        subtitle: 'Quick clickers, score chasers, and casual mini games.',
+        songTitle: '',
+        songUrl: '',
+      },
+    ];
+
+    const DEFAULT_GAMES = [
+      {
+        id: 'sample-guess',
+        name: 'Secret Number (1–25)',
+        htmlCode: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><style>body{font-family:system-ui,sans-serif;background:#faf3e0;color:#09090b;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}.box{background:#fff;padding:28px;border-radius:16px;border-top:6px solid #dc2626;box-shadow:0 12px 28px rgba(0,0,0,.08);max-width:360px;width:90%}input{padding:10px;width:90px;font-size:18px;text-align:center;border:2px solid #09090b;border-radius:8px}button{padding:10px 18px;font-size:14px;font-weight:700;background:#dc2626;color:#fff;border:none;border-radius:8px;cursor:pointer;margin-left:6px}.reset{background:#09090b;margin-top:12px;margin-left:0}</style></head><body><div class="box"><h2 style="margin-top:0">Secret Number (1–25)</h2><p>Enter your guess:</p><input id="g" type="number" min="1" max="25"/><button onclick="c()">Guess</button><p id="m" style="font-weight:700;min-height:24px"></p><button class="reset" onclick="r()">New Number</button></div><script>let s=Math.floor(Math.random()*25)+1,t=0;function c(){const v=+document.getElementById('g').value,m=document.getElementById('m');if(!v||v<1||v>25){m.textContent='Pick 1 to 25.';return}t++;m.textContent=v===s?'Correct in '+t+' tries!':v<s?'Too low!':'Too high!'}function r(){s=Math.floor(Math.random()*25)+1;t=0;document.getElementById('g').value='';document.getElementById('m').textContent='Game reset!'}<\/script></body></html>`,
+        section: 'puzzle',
+        platform: 'Puzzle / Quiz',
+        status: 'Ready',
+        notes: 'Guess the secret number between 1 and 25.',
+        featured: true,
+        createdAt: Date.now() - 40000,
+      },
+    ];
+
+    let sections = [];
+    let games = [];
+    let activePlayingGame = null;
+    let pendingSongDataUrl = null;
+
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'border-cream/35 bg-pitchBlack text-white',
+        error: 'border-red-500/60 bg-red-950 text-white',
+        info: 'border-white/20 bg-charcoalCard text-cream',
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md transition ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="h-2 w-2 rounded-full bg-red-500"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 220);
+      }, 2600);
+    }
+
+    function saveAll() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ sections, games }));
+      } catch {
+        showToast('Storage is full (audio file may be too large). Use a direct audio URL instead.', 'error');
+      }
+    }
+
+    function applyArchivePayload(parsed) {
+      if (Array.isArray(parsed)) {
+        sections = DEFAULT_SECTIONS.map((s) => ({ ...s }));
+        games = parsed;
+        return true;
+      }
+      if (parsed && Array.isArray(parsed.sections) && Array.isArray(parsed.games)) {
+        sections = parsed.sections;
+        games = parsed.games;
+        return true;
+      }
+      return false;
+    }
+
+    async function loadInitialData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (applyArchivePayload(parsed)) {
+            renderAll();
+            return;
+          }
+        }
+      } catch {}
+
+      try {
+        const res = await fetch(`${SHARED_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const sharedData = await res.json();
+          if (applyArchivePayload(sharedData)) {
+            saveAll();
+            renderAll();
+            return;
+          }
+        }
+      } catch {}
+
+      sections = DEFAULT_SECTIONS.map((s) => ({ ...s }));
+      games = DEFAULT_GAMES.map((g) => ({ ...g }));
+      renderAll();
+    }
+
+    function syncSectionDropdowns() {
+      const filterEl = document.getElementById('filterSection');
+      const prevFilter = filterEl.value || 'all';
+      filterEl.innerHTML = `<option value="all">All Sections</option>` +
+        sections.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}</option>`).join('');
+      if ([...filterEl.options].some((o) => o.value === prevFilter)) filterEl.value = prevFilter;
+
+      ['gSection', 'eSection'].forEach((id) => {
+        const sel = document.getElementById(id);
+        const prev = sel.value;
+        sel.innerHTML = sections.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}</option>`).join('');
+        if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+      });
+
+      const jump = document.getElementById('jumpLinksBar');
+      jump.innerHTML = `<span class="mr-1 text-white/60">Jump to section:</span>` +
+        sections.map((s) =>
+          `<a href="#sec-${escapeHtml(s.id)}" class="rounded-lg border border-cream/30 bg-voidBlack px-2.5 py-1 font-medium text-creamSoft transition hover:border-red-500 hover:text-white">${escapeHtml(s.title)}</a>`
+        ).join('');
+    }
+
+    function renderStats() {
+      document.getElementById('statTotalGames').textContent = games.length;
+      document.getElementById('statTotalSections').textContent = sections.length;
+      document.getElementById('statReadyGames').textContent = games.filter((g) => g.status === 'Ready').length;
+    }
+
+    function getFilteredGames() {
+      const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+      const sec = document.getElementById('filterSection').value;
+      const st = document.getElementById('filterStatus').value;
+      const pl = document.getElementById('filterPlatform').value;
+
+      return games.filter((g) => {
+        if (st !== 'all' && g.status !== st) return false;
+        if (pl !== 'all' && g.platform !== pl) return false;
+        if (sec !== 'all') {
+          const target = sections.find((s) => s.id === sec);
+          if (target?.isFeaturedBucket) {
+            if (g.section !== sec && !g.featured) return false;
+          } else if (g.section !== sec) {
+            return false;
+          }
+        }
+        if (q) {
+          const hay = `${g.name} ${g.notes || ''} ${g.platform || ''} ${g.status || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCard(game) {
+      const card = document.createElement('article');
+      card.className = 'animate-card flex flex-col justify-between rounded-2xl border border-white/15 bg-pitchBlack/95 p-5 shadow-lg transition hover:border-cream/40';
+      card.innerHTML = `
+        <div>
+          <div class="mb-2.5 flex items-center justify-between gap-2">
+            <span class="rounded-lg border border-cream/25 bg-cream/10 px-2.5 py-0.5 text-[11px] font-semibold text-cream">${escapeHtml(game.platform)}</span>
+            <button type="button" data-action="star" class="text-xs font-semibold ${game.featured ? 'text-cream' : 'text-white/40 hover:text-cream'}">
+              ${game.featured ? '★ Featured' : '☆ Featured'}
+            </button>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white">${escapeHtml(game.name)}</h3>
+          <p class="mt-1 text-xs text-white/70">${escapeHtml(game.notes || 'HTML game ready to play.')}</p>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+          <button type="button" data-action="play" class="rounded-xl bg-red-600 px-4 py-2 text-xs font-bold text-white hover:bg-red-500">Play</button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-action="edit" class="rounded-lg border border-white/15 px-2.5 py-1.5 text-xs text-white/80 hover:border-cream hover:text-cream">Edit</button>
+            <button type="button" data-action="delete" class="rounded-lg border border-red-900/60 px-2.5 py-1.5 text-xs text-red-400 hover:bg-red-600 hover:text-white">Delete</button>
+          </div>
+        </div>
+      `;
+
+      card.querySelector('[data-action="star"]').addEventListener('click', () => {
+        game.featured = !game.featured;
+        saveAll();
+        renderAll();
+      });
+      card.querySelector('[data-action="play"]').addEventListener('click', () => openPlayer(game));
+      card.querySelector('[data-action="edit"]').addEventListener('click', () => openEditGameModal(game.id));
+      card.querySelector('[data-action="delete"]').addEventListener('click', () => {
+        games = games.filter((item) => item.id !== game.id);
+        saveAll();
+        renderAll();
+        showToast('Game deleted.', 'info');
+      });
+      return card;
+    }
+
+    function renderSections() {
+      const container = document.getElementById('sectionsContainer');
+      const selectedSec = document.getElementById('filterSection').value;
+      const filtered = getFilteredGames();
+      container.innerHTML = '';
+
+      sections.forEach((sec) => {
+        if (selectedSec !== 'all' && selectedSec !== sec.id) return;
+
+        const items = filtered.filter((g) =>
+          sec.isFeaturedBucket ? g.section === sec.id || g.featured : g.section === sec.id
+        );
+
+        const secEl = document.createElement('section');
+        secEl.id = `sec-${sec.id}`;
+
+        const songHtml = sec.songUrl
+          ? `
+            <div class="mt-3 flex flex-wrap items-center gap-3 rounded-xl border border-cream/20 bg-pitchBlack/90 px-3.5 py-2">
+              <span class="text-xs font-semibold text-cream">♫ ${escapeHtml(sec.songTitle || 'Section Song')}</span>
+              <audio controls preload="none" src="${escapeHtml(sec.songUrl)}" class="max-w-full flex-1"></audio>
+            </div>
+          `
+          : '';
+
+        secEl.innerHTML = `
+          <div class="mb-4 border-b border-red-900/50 pb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-xl font-bold text-white">${escapeHtml(sec.title)}</h2>
+                <p class="text-xs text-creamSoft/70">${escapeHtml(sec.subtitle || 'Custom game section.')}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-action="edit-section" class="rounded-lg border border-cream/30 bg-voidBlack px-3 py-1 text-xs font-semibold text-cream transition hover:border-red-500 hover:bg-red-600 hover:text-white">
+                  Edit Section / Song
+                </button>
+                <span class="rounded-full border border-red-500/40 bg-red-600/20 px-3 py-1 text-xs font-bold text-white">${items.length}</span>
+              </div>
+            </div>
+            ${songHtml}
+          </div>
+        `;
+
+        secEl.querySelector('[data-action="edit-section"]').addEventListener('click', () => openSectionModal(sec.id));
+
+        if (items.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'rounded-2xl border border-dashed border-white/15 bg-pitchBlack/50 p-6 text-center text-xs text-white/55';
+          empty.textContent = 'No games in this section yet. Scroll down to add one.';
+          secEl.appendChild(empty);
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3';
+          items.forEach((g) => grid.appendChild(renderCard(g)));
+          secEl.appendChild(grid);
+        }
+
+        container.appendChild(secEl);
+      });
+    }
+
+    function renderAll() {
+      syncSectionDropdowns();
+      renderStats();
+      renderSections();
+    }
+
+    function openSectionModal(id = '') {
+      pendingSongDataUrl = null;
+      document.getElementById('sSongFile').value = '';
+      const delBtn = document.getElementById('btnDeleteSection');
+
+      if (id) {
+        const s = sections.find((item) => item.id === id);
+        if (!s) return;
+        document.getElementById('sectionModalTitle').textContent = 'Edit Section & Song';
+        document.getElementById('sId').value = s.id;
+        document.getElementById('sTitle').value = s.title;
+        document.getElementById('sSubtitle').value = s.subtitle || '';
+        document.getElementById('sSongTitle').value = s.songTitle || '';
+        document.getElementById('sSongUrl').value = s.songUrl && !s.songUrl.startsWith('data:') ? s.songUrl : '';
+        if (s.songUrl && s.songUrl.startsWith('data:')) pendingSongDataUrl = s.songUrl;
+        delBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('sectionModalTitle').textContent = 'Create New Section';
+        document.getElementById('sectionForm').reset();
+        document.getElementById('sId').value = '';
+        delBtn.classList.add('hidden');
+      }
+
+      document.getElementById('sectionModal').classList.remove('hidden');
+      document.getElementById('sectionModal').classList.add('flex');
+    }
+
+    function closeSectionModal() {
+      document.getElementById('sectionModal').classList.add('hidden');
+      document.getElementById('sectionModal').classList.remove('flex');
+    }
+
+    document.getElementById('sSongFile').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingSongDataUrl = String(reader.result);
+        if (!document.getElementById('sSongTitle').value.trim()) {
+          document.getElementById('sSongTitle').value = file.name.replace(/\.[^.]+$/, '');
+        }
+        showToast('Audio file loaded. Click Save Section to apply.', 'info');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnRemoveSong').addEventListener('click', () => {
+      pendingSongDataUrl = '';
+      document.getElementById('sSongUrl').value = '';
+      document.getElementById('sSongTitle').value = '';
+      document.getElementById('sSongFile').value = '';
+      showToast('Song cleared. Click Save Section to confirm.', 'info');
+    });
+
+    document.getElementById('sectionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('sId').value;
+      const title = document.getElementById('sTitle').value.trim();
+      if (!title) {
+        showToast('Please enter a section name.', 'error');
+        return;
+      }
+
+      const typedUrl = document.getElementById('sSongUrl').value.trim();
+      const finalSongUrl = pendingSongDataUrl !== null ? (pendingSongDataUrl || typedUrl) : typedUrl;
+
+      const payload = {
+        title,
+        subtitle: document.getElementById('sSubtitle').value.trim(),
+        songTitle: document.getElementById('sSongTitle').value.trim(),
+        songUrl: finalSongUrl,
+      };
+
+      if (id) {
+        sections = sections.map((s) => (s.id === id ? { ...s, ...payload } : s));
+        showToast('Section updated!', 'success');
+      } else {
+        sections.push({ id: uid('sec'), ...payload });
+        showToast('New section created!', 'success');
+      }
+
+      saveAll();
+      renderAll();
+      closeSectionModal();
+    });
+
+    document.getElementById('btnDeleteSection').addEventListener('click', () => {
+      const id = document.getElementById('sId').value;
+      if (!id) return;
+      if (sections.length <= 1) {
+        showToast('You need at least one section.', 'error');
+        return;
+      }
+      sections = sections.filter((s) => s.id !== id);
+      const fallbackId = sections[0].id;
+      games = games.map((g) => (g.section === id ? { ...g, section: fallbackId } : g));
+      saveAll();
+      renderAll();
+      closeSectionModal();
+      showToast('Section deleted. Its games moved to the first section.', 'info');
+    });
+
+    function openPlayer(game) {
+      activePlayingGame = game;
+      document.getElementById('playModalTitle').textContent = game.name;
+      document.getElementById('playIframe').srcdoc = game.htmlCode;
+      document.getElementById('playModal').classList.remove('hidden');
+      document.getElementById('playModal').classList.add('flex');
+    }
+
+    async function closePlayer() {
+      if (document.fullscreenElement) {
+        try { await document.exitFullscreen(); } catch {}
+      }
+      activePlayingGame = null;
+      document.getElementById('playModal').classList.add('hidden');
+      document.getElementById('playModal').classList.remove('flex');
+      document.getElementById('playIframe').srcdoc = '';
+    }
+
+    async function toggleFullscreen() {
+      const target = document.getElementById('playerContainer');
+      try {
+        if (!document.fullscreenElement) await target.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch {
+        showToast('Fullscreen is not supported here.', 'info');
+      }
+    }
+
+    function openEditGameModal(id) {
+      const g = games.find((item) => item.id === id);
+      if (!g) return;
+      document.getElementById('eId').value = g.id;
+      document.getElementById('eName').value = g.name;
+      document.getElementById('eHtml').value = g.htmlCode || '';
+      document.getElementById('eSection').value = g.section;
+      document.getElementById('ePlatform').value = g.platform;
+      document.getElementById('eStatus').value = g.status;
+      document.getElementById('eNotes').value = g.notes || '';
+      document.getElementById('eFeatured').checked = Boolean(g.featured);
+      document.getElementById('editModal').classList.remove('hidden');
+      document.getElementById('editModal').classList.add('flex');
+    }
+
+    function closeEditGameModal() {
+      document.getElementById('editModal').classList.add('hidden');
+      document.getElementById('editModal').classList.remove('flex');
+    }
+
+    document.getElementById('addGameForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('gName').value.trim();
+      const htmlCode = document.getElementById('gHtml').value;
+      if (!name || !htmlCode.trim()) {
+        showToast('Please enter a game title and HTML code.', 'error');
+        return;
+      }
+      games.unshift({
+        id: uid('g'),
+        name,
+        htmlCode,
+        section: document.getElementById('gSection').value,
+        platform: document.getElementById('gPlatform').value,
+        status: document.getElementById('gStatus').value,
+        notes: document.getElementById('gNotes').value.trim(),
+        featured: document.getElementById('gFeatured').checked,
+        createdAt: Date.now(),
+      });
+      saveAll();
+      renderAll();
+      e.target.reset();
+      showToast('Game saved! Export archive.json to publish to other visitors.', 'success');
+    });
+
+    document.getElementById('editGameForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('eId').value;
+      const name = document.getElementById('eName').value.trim();
+      const htmlCode = document.getElementById('eHtml').value;
+      if (!name || !htmlCode.trim()) {
+        showToast('Game title and HTML code are required.', 'error');
+        return;
+      }
+      games = games.map((g) => g.id === id ? {
+        ...g,
+        name,
+        htmlCode,
+        section: document.getElementById('eSection').value,
+        platform: document.getElementById('ePlatform').value,
+        status: document.getElementById('eStatus').value,
+        notes: document.getElementById('eNotes').value.trim(),
+        featured: document.getElementById('eFeatured').checked,
+      } : g);
+      saveAll();
+      renderAll();
+      closeEditGameModal();
+      showToast('Game updated!', 'success');
+    });
+
+    document.getElementById('btnNewSection').addEventListener('click', () => openSectionModal(''));
+    document.getElementById('btnCloseSectionModal').addEventListener('click', closeSectionModal);
+    document.getElementById('btnCancelSection').addEventListener('click', closeSectionModal);
+    document.getElementById('btnCloseEditModal').addEventListener('click', closeEditGameModal);
+    document.getElementById('btnCancelEdit').addEventListener('click', closeEditGameModal);
+    document.getElementById('btnClosePlayModal').addEventListener('click', closePlayer);
+    document.getElementById('btnFullscreenGame').addEventListener('click', toggleFullscreen);
+    document.getElementById('btnReloadGame').addEventListener('click', () => {
+      if (activePlayingGame) openPlayer(activePlayingGame);
+    });
+    document.getElementById('btnToggleAddForm').addEventListener('click', () => {
+      document.getElementById('addGameForm').classList.toggle('hidden');
+    });
+
+    ['filterSearch', 'filterSection', 'filterStatus', 'filterPlatform'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderSections);
+      document.getElementById(id).addEventListener('change', renderSections);
+    });
+
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+      document.getElementById('filterSearch').value = '';
+      document.getElementById('filterSection').value = 'all';
+      document.getElementById('filterStatus').value = 'all';
+      document.getElementById('filterPlatform').value = 'all';
+      renderSections();
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ sections, games }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'archive.json';
+      a.click();
+      showToast('Exported archive.json — upload it next to index.html!', 'success');
+    });
+
+    document.getElementById('inputImportJson').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!applyArchivePayload(parsed)) throw new Error();
+          saveAll();
+          renderAll();
+          showToast('JSON archive imported!', 'success');
+        } catch {
+          showToast('Invalid JSON file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    loadInitialData();
+  </script>
+</body>
+</html>
